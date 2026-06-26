@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div style="float: left; width: 50%;">
+        <br>
+        <input type="number" id="idInstance" placeholder="idInstance"><br>
+        <br>
+        <input type="text" id="apiTokenInstance" placeholder="ApiTokenInstance"><br>
+        <p></p><br>
+        <button id="getSettingsButton">getSettings</button><br>
+        <p></p><br>
+        <button id="getStateInstanceButton">getStateinstance</button><br>
+        <p></p><br>
+        <script>
+            const GetrequestOptions = {method: "GET", redirect: "follow"};
+            const apiUrl = "https://7107.api.greenapi.com"
+            document.getElementById('getSettingsButton').addEventListener('click', () => {
+                const id = document.getElementById('idInstance').value;
+                const token = document.getElementById('apiTokenInstance').value;
+                fetch(apiUrl + "/waInstance" + id + "/getSettings/" + token, GetrequestOptions)
+                .then((response) => response.text())
+                .then((result) => {
+                document.getElementById('textarea').value = result;
+            })
+            .catch((error) => {
+                console.error("Error:", error);
+                document.getElementById('textarea').value = "Error: " + error.message;
+            });
+        });
+        document.getElementById('getStateInstanceButton').addEventListener('click', () => {
+                const id = document.getElementById('idInstance').value;
+                const token = document.getElementById('apiTokenInstance').value;
+                fetch(apiUrl + "/waInstance" + id + "/getStateInstance/" + token, GetrequestOptions)
+                .then((response) => response.text())
+                .then((result) => {
+                document.getElementById('textarea').value = result;
+            })
+            .catch((error) => {
+                console.error("Error:", error);
+                document.getElementById('textarea').value = "Error: " + error.message;
+            });
+        });
+        </script>
+        <input type="number" id="recipientNumber1" placeholder="77771234567"><br>
+        <input type="text" id="messageText" placeholder="Hello World"><br>
+        <br><button id="sendMessageButton">sendMessage</button><br>
+        <script>
+            const myHeaders = new Headers();
+            myHeaders.append("User-Agent", "GREEN-API_POSTMAN/1.0");
+            myHeaders.append("Content-Type", "application/json");
+            document.getElementById('sendMessageButton').addEventListener('click', () => {
+                const id = document.getElementById('idInstance').value;
+                const token = document.getElementById('apiTokenInstance').value;
+                const chatId = document.getElementById('recipientNumber1').value + "@c.us";
+                const message = document.getElementById('messageText').value;
+                fetch(apiUrl + "/waInstance" + id + "/sendMessage/" + token, {
+                    method: "POST",
+                    headers: myHeaders,
+                    body: JSON.stringify({
+                        "chatId": chatId,
+                        "message": message
+                    }),
+                    redirect: "follow"
+                })
+                .then((response) => response.text())
+                .then((result) => {
+                document.getElementById('textarea').value = result;
+            })
+            .catch((error) => {
+                console.error("Error:", error);
+                document.getElementById('textarea').value = "Error: " + error.message;
+            });
+        });
+        </script>
+        <p></p><br>
+        <input type="number" id="recipientNumber2" placeholder="77771234567"><br>
+        <input type="url" id="fileUrl" placeholder="https://example.com/file.pdf"><br>
+        <br><button id="sendFileByUrlButton">sendFileByUrl</button><br>
+        <script>
+            const myHeaders2 = new Headers();
+            myHeaders2.append("Content-Type", "application/json");
+            document.getElementById('sendFileByUrlButton').addEventListener('click', () => {
+                const id = document.getElementById('idInstance').value;
+                const token = document.getElementById('apiTokenInstance').value;
+                const chatId = document.getElementById('recipientNumber2').value + "@c.us";
+                const fileUrl = document.getElementById('fileUrl').value;
+                const fileName = fileUrl.split('/').pop(); // Extract the file name from the URL
+                const caption = "File: " + fileName; // Create a caption using the file name
+                fetch(apiUrl + "/waInstance" + id + "/sendFileByUrl/" + token, {
+                    method: "POST",
+                    headers: myHeaders,
+                    body: JSON.stringify({
+                        "chatId": chatId,
+                        "urlFile": fileUrl,
+                        "fileName": fileName,
+                        "caption": caption
+                    }),
+                    redirect: "follow"
+                })
+                .then((response) => response.text())
+                .then((result) => {
+                document.getElementById('textarea').value = result;
+            })
+            .catch((error) => {
+                console.error("Error:", error);
+                document.getElementById('textarea').value = "Error: " + error.message;
+            });
+        });
+        </script>
+    </div>
+    <div style="float: right; width: 50%;">
+        <p>Ответ</p>
+        <textarea id="textarea" readonly rows="50" cols="60"></textarea>
+    </div>
+    
+</body>
+</html>
